@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!package.json
+!*.mjs
+!schema.sql
+!public
+!public/**

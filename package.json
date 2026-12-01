@@ -1,0 +1,1 @@
+{"name":"lidhja-sandbox","version":"0.3.0","private":true,"type":"module","engines":{"node":">=24"},"scripts":{"start":"node server.mjs","worker":"node worker.mjs","test":"node --test --test-isolation=none"}}

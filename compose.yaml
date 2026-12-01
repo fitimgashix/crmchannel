@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    image: lidhja-sandbox:0.3.0
+    ports:
+      - "127.0.0.1:${LIDHJA_PORT:-3000}:3000"
+    environment:
+      COOKIE_SECURE: "${COOKIE_SECURE:-0}"
+      AI_PROVIDER: "${AI_PROVIDER:-}"
+      AI_AUTHORIZED_ORG: "${AI_AUTHORIZED_ORG:-}"
+      AI_OPENAI_MODEL: "${AI_OPENAI_MODEL:-}"
+      AI_OPENAI_API_KEY: "${AI_OPENAI_API_KEY:-}"
+      AI_MONTHLY_TOKEN_LIMIT: "${AI_MONTHLY_TOKEN_LIMIT:-}"
+      SIMULATOR_WEBHOOK_ORG: "${SIMULATOR_WEBHOOK_ORG:-}"
+      SIMULATOR_WEBHOOK_SECRET: "${SIMULATOR_WEBHOOK_SECRET:-}"
+    volumes:
+      - sandbox-db:/var/lib/lidhja
+    read_only: true
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+  worker:
+    image: lidhja-sandbox:0.3.0
+    pull_policy: never
+    command: ["node","worker.mjs"]
+    depends_on:
+      app:
+        condition: service_healthy
+    volumes:
+      - sandbox-db:/var/lib/lidhja
+    read_only: true
+    init: true
+    restart: unless-stopped
+volumes:
+  sandbox-db:

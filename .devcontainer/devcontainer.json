@@ -1,0 +1,14 @@
+{
+  "name": "Lidhja",
+  "image": "node:24-bookworm",
+  "remoteUser": "node",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Lidhja",
+      "onAutoForward": "openBrowser",
+      "requireLocalPort": true
+    }
+  },
+  "postStartCommand": "bash .devcontainer/start.sh"
+}
